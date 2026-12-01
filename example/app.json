@@ -1,13 +1,14 @@
 {
   "expo": {
-    "name": "Tab Bars",
-    "slug": "rn-tab-bars",
+    "name": "RnTabBars Example",
+    "slug": "rn-tab-bars-example",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "rntabbars.example"
     },
     "android": {
       "adaptiveIcon": {
@@ -16,7 +17,8 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "rntabbars.example"
     },
     "web": {
       "favicon": "./assets/favicon.png"
