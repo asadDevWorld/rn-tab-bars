@@ -1,8 +1,12 @@
+
+
+
 # Tab Bars
 
 Six tab bar styles for React Navigation in one app, each a drop-in `tabBar`. A picker at the top swaps the bar live over the same four screens, so the styles can be compared fairly. Animations run on the UI thread with Reanimated; two of the bars are drawn with Skia.
 
-https://github.com/user-attachments/assets/REPLACE-WITH-UPLOADED-DEMO
+
+https://github.com/user-attachments/assets/cbf69a19-fdad-4635-9c2f-bf8c3d998a48
 
 _Demo recorded on the iOS Simulator: [docs/demo.mp4](docs/demo.mp4)._
 
