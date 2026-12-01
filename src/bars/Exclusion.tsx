@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
-import { Dimensions, Platform, Pressable, StyleSheet, View } from 'react-native';
-import { Canvas, Group, RoundedRect, Text as SkiaText, matchFont } from '@shopify/react-native-skia';
+import { Dimensions, Pressable, StyleSheet, View } from 'react-native';
+import { Canvas, Group, RoundedRect } from '@shopify/react-native-skia';
 import { useDerivedValue, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BAR_HEIGHT } from '../tabs';
-import { glyphFor, useTabPress, type BarProps } from './common';
+import { IconPath, useTabPress, type BarProps } from './common';
 
 const { width: W } = Dimensions.get('window');
-const font = matchFont({ fontFamily: Platform.select({ ios: 'Helvetica', default: 'sans-serif' }), fontSize: 24, fontWeight: 'bold' });
+const ICON = 24;
 
 /** A moving pill inverts the icons it covers through a difference blend. */
 export function ExclusionBar(props: BarProps) {
@@ -25,11 +25,9 @@ export function ExclusionBar(props: BarProps) {
     <View style={[styles.bar, { height }]}>
       <Canvas style={{ width: W, height }}>
         <RoundedRect x={0} y={0} width={W} height={height} r={0} color="#0B0C10" />
-        {props.state.routes.map((route, i) =>
-          font ? (
-            <SkiaText key={route.key} x={i * slot + slot / 2 - font.measureText(glyphFor(route.name)).width / 2} y={BAR_HEIGHT / 2 + 9} text={glyphFor(route.name)} font={font} color="#FFFFFF" />
-          ) : null
-        )}
+        {props.state.routes.map((route, i) => (
+          <IconPath key={route.key} name={route.name} x={i * slot + slot / 2 - ICON / 2} y={BAR_HEIGHT / 2 - ICON / 2} size={ICON} color="#FFFFFF" />
+        ))}
         <Group blendMode="difference">
           <RoundedRect x={pillX} y={10} width={68} height={44} r={22} color="#FFFFFF" />
         </Group>

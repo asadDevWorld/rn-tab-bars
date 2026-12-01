@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BlurView } from 'expo-blur';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createBottomTabNavigator, type BottomTabBarProps } from '@react-navigation/bottom-tabs';
@@ -30,7 +31,9 @@ const BARS: Record<StyleName, (props: BottomTabBarProps) => React.ReactElement> 
 function Picker({ style, onChange }: { style: StyleName; onChange: (s: StyleName) => void }) {
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.picker, { top: insets.top + 8 }]} pointerEvents="box-none">
+    <View style={[styles.picker, { paddingTop: insets.top + 8 }]} pointerEvents="box-none">
+      {/* Frosted backdrop so list content scrolls under the picker and status bar cleanly. */}
+      <BlurView intensity={50} tint="dark" style={[StyleSheet.absoluteFill, styles.pickerBackdrop]} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pickerContent}>
         {STYLES.map((s) => (
           <Pressable key={s} onPress={() => onChange(s)} style={[styles.chip, s === style && styles.chipActive]}>
@@ -81,7 +84,8 @@ export default function App() {
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0B0C10' },
-  picker: { position: 'absolute', left: 0, right: 0 },
+  picker: { position: 'absolute', top: 0, left: 0, right: 0, paddingBottom: 10 },
+  pickerBackdrop: { backgroundColor: 'rgba(11,12,16,0.6)' },
   pickerContent: { paddingHorizontal: 16, gap: 8 },
   chip: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 14, backgroundColor: 'rgba(28,31,38,0.9)' },
   chipActive: { backgroundColor: '#6C8CFF' },
